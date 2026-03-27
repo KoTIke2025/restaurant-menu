@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="REMONA Myanmar Restaurant - Authentic Myanmar cuisine in Osaka, Japan. View our menu with photos and prices.">
+<meta name="keywords" content="Myanmar restaurant, Osaka, Mohinga, Tea Leaf Salad, Burmese food, Asian cuisine">
+<meta name="author" content="REMONA Myanmar Restaurant">
+<meta property="og:title" content="REMONA Myanmar Restaurant - Menu">
+<meta property="og:description" content="Authentic Myanmar flavors in Osaka. Click to view our interactive menu!">
+<meta property="og:type" content="website">
+<title>REMONA Myanmar Restaurant - Interactive Menu | Osaka</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f5f5f5;
+    color: #333;
+  }
+  
+  h1 {
+    color: #C9A84C;
+    border-bottom: 3px solid #C9A84C;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .restaurant-info {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .restaurant-info h2 {
+    margin-top: 0;
+    color: #C9A84C;
+  }
+  
+  .info-item {
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  
+  .section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .section h2 {
+    color: #C9A84C;
+    border-bottom: 2px solid #C9A84C;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+  }
+  
+  .section h3 {
+    color: #8B1A1A;
+    font-size: 1.1em;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  li {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+  }
+  
+  li:hover {
+    background: #fffdf0;
+    transform: translateX(5px);
+    border-left: 3px solid #C9A84C;
+  }
+  
+  li:last-child {
+    border-bottom: none;
+  }
+  
+  .item-name {
+    flex: 1;
+    font-weight: 500;
+  }
+  
+  .item-price {
+    color: #C9A84C;
+    font-weight: bold;
+    margin-left: 20px;
+    white-space: nowrap;
+  }
+  
+  .clickable-hint {
+    font-size: 0.75em;
+    color: #999;
+    margin-left: 8px;
+  }
+  
+  /* Modal/Popup styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .modal-content {
+    position: relative;
+    margin: 5% auto;
+    padding: 0;
+    width: 90%;
+    max-width: 700px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: slideDown 0.4s ease;
+  }
+  
+  @keyframes slideDown {
+    from {
+      transform: translateY(-50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .modal-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    background: #f0f0f0;
+  }
+  
+  .modal-info {
+    padding: 25px;
+    background: linear-gradient(to bottom, #fff, #fffdf0);
+  }
+  
+  .modal-name {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  .modal-price {
+    font-size: 2em;
+    color: #C9A84C;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  
+  .modal-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  
+  .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1001;
+    background: rgba(0, 0, 0, 0.5);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: all 0.3s ease;
+  }
+  
+  .close:hover,
+  .close:focus {
+    background: rgba(201, 168, 76, 0.9);
+    transform: rotate(90deg);
+  }
+  
+  .featured {
+    background: #fffdf0;
+  }
+  
+  .click-instruction {
+    background: #C9A84C;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  
+  .footer {
+    text-align: center;
+    background: #fffdf0;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    border: 2px solid #C9A84C;
+  }
+  
+  .footer p {
+    margin: 5px 0;
+  }
+  
+  .footer-bold {
+    color: #8B1A1A;
+    font-weight: bold;
+  }
+  
+  .footer-text {
+    color: #666;
+  }
+  
+  /* Loading spinner for images */
+  .modal-image.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+  
+  @keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  @media (max-width: 768px) {
+    body {
+      padding: 10px;
+      margin: 20px auto;
+    }
+    
+    .modal-content {
+      width: 95%;
+      margin: 10% auto;
+    }
+    
+    .modal-image {
+      height: 250px;
+    }
+    
+    .modal-name {
+      font-size: 1.2em;
+    }
+    
+    .modal-price {
+      font-size: 1.5em;
+    }
+    
+    .section {
+      padding: 15px;
+    }
+  }
+  
+  /* Print styles */
+  @media print {
+    .modal, .click-instruction {
+      display: none !important;
+    }
+    
+    body {
+      background: white;
+    }
+    
+    .section {
+      box-shadow: none;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>🍽️ REMONA Myanmar Restaurant<br>Interactive Menu</h1>
+
+<div class="click-instruction">
+  👆 Click on any menu item to see photo and details!
+</div>
+
+<div class="restaurant-info">
+  <h2>Restaurant Information</h2>
+  <div class="info-item">📍 <strong>Location:</strong> Osaka, Japan</div>
+  <div class="info-item">🕐 <strong>Hours:</strong> Monday–Saturday: 11:30–14:30, 17:30–22:30 | Sunday: Closed</div>
+  <div class="info-item">💰 <strong>Note:</strong> All prices include tax (税込) | Takeout Available</div>
+</div>
+
+<div class="section featured">
+  <h2>⭐ Special Menu - အထူးဟင်းလျာများ</h2>
+  <p><em>店内の手作り料理(おすすめ) - Homemade dishes (Recommended)</em></p>
+  <ul>
+    <li onclick="showModal('ဝက်နံရိုးမီးတောက် (Pork Ribs)', '¥1,200', 'images/pork-ribs.jpg', 'Tender pork ribs grilled to perfection with Myanmar spices. A house specialty!')">
+      <span class="item-name">ဝက်နံရိုးမီးတောက် (Pork Ribs) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥1,200</span>
+    </li>
+    <li onclick="showModal('ကြာဇံကြော် (Fried Vegetables)', '¥900', 'images/fried-vegetables.jpg', 'Fresh mixed vegetables stir-fried with garlic and traditional seasonings.')">
+      <span class="item-name">ကြာဇံကြော် (Fried Vegetables) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥900</span>
+    </li>
+    <li onclick="showModal('ဆိတ်လဖက်ထောင်း (Goat Curry)', '¥1,000 / ¥1,200 / ¥1,400', 'images/goat-curry.jpg', 'Aromatic goat curry with fermented tea leaves - an authentic Myanmar delicacy. Available in three sizes.')">
+      <span class="item-name">ဆိတ်လဖက်ထောင်း (Goat Curry with Tea Leaves) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥1,000 / ¥1,200 / ¥1,400</span>
+    </li>
+    <li onclick="showModal('မုန့်ဟင်းခါး (Mohinga)', '¥750', 'images/mohinga.jpg', 'Myanmar\'s beloved national dish - rice noodles in rich fish broth with crispy fritters.')">
+      <span class="item-name">မုန့်ဟင်းခါး (Mohinga - Fish Noodle Soup) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥750</span>
+    </li>
+    <li onclick="showModal('သအိုသီးသုပ် (Mango Salad)', '¥900', 'images/mango-salad.jpg', 'Fresh mango salad with crispy vegetables, peanuts, and tangy dressing.')">
+      <span class="item-name">သအိုသီးသုပ် (Mango Salad) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥900</span>
+    </li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🍜 Main Menu - နေ့စဉ်စားဖွယ်ရာ</h2>
+  <p><em>定番メニュー - Regular Menu</em></p>
+  
+  <h3>Rice Dishes</h3>
+  <ul>
+    <li onclick="showModal('ခပေါင်ထမင်းကြော် (Gapao Rice)', '¥850', 'images/gapao-rice.jpg', 'Thai-style basil fried rice with minced meat, holy basil, and topped with a fried egg.')">
+      <span class="item-name">ခပေါင်ထမင်းကြော် (Gapao Rice) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥850</span>
+    </li>
+    <li onclick="showModal('ချဉ်ပို့ပင်ထမင်းနယ် (Bamboo Rice)', '¥800', 'images/bamboo-fried-rice.jpg', 'Fried rice with fermented bamboo shoots - unique tangy flavor.')">
+      <span class="item-name">ချဉ်ပို့ပင်ထမင်းနယ် (Fermented Bamboo Fried Rice) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥800</span>
+    </li>
+    <li onclick="showModal('လဖက်ထမင်း (Tea Leaf Rice)', '¥800', 'images/tea-leaf-rice.jpg', 'Rice mixed with fermented tea leaves, crispy beans, and sesame.')">
+      <span class="item-name">လဖက်ထမင်း (Tea Leaf Rice) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥800</span>
+    </li>
+    <li onclick="showModal('ထမင်းကြော် (Fried Rice)', '¥800', 'images/fried-rice.jpg', 'Classic fried rice with vegetables and egg.')">
+      <span class="item-name">ထမင်းကြော် (Fried Rice) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥800</span>
+    </li>
+    <li onclick="showModal('ပဲပြုပ်ထမင်း (Bean Rice)', '¥700', 'images/bean-rice.jpg', 'Rice with savory beans - simple and delicious.')">
+      <span class="item-name">ပဲပြုပ်ထမင်း (Bean Rice) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥700</span>
+    </li>
+  </ul>
+  
+  <h3>Noodles</h3>
+  <ul>
+    <li onclick="showModal('ခေါက်ဆွဲကြော် (Fried Noodles)', '¥700', 'images/fried-noodles.jpg', 'Stir-fried noodles with vegetables and savory sauce.')">
+      <span class="item-name">ခေါက်ဆွဲကြော် (Fried Noodles) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥700</span>
+    </li>
+  </ul>
+  
+  <h3>Salads</h3>
+  <ul>
+    <li onclick="showModal('နန်းကြီးသုပ် (Pennywort Salad)', '¥700', 'images/pennywort-salad.jpg', 'Pennywort salad with fresh herbs and tangy dressing - refreshing and healthy.')">
+      <span class="item-name">နန်းကြီးသုပ် (Pennywort Salad) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥700</span>
+    </li>
+    <li onclick="showModal('လဖက်သုပ် (Tea Leaf Salad)', '¥600', 'images/tea-leaf-salad.jpg', 'Famous Myanmar tea leaf salad with crunchy beans, sesame, and tomatoes.')">
+      <span class="item-name">လဖက်သုပ် (Tea Leaf Salad) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥600</span>
+    </li>
+    <li onclick="showModal('ကျောက်ပွင့်သုပ် (Flower Salad)', '¥600', 'images/flower-salad.jpg', 'Edible flower salad - colorful and nutritious.')">
+      <span class="item-name">ကျောက်ပွင့်သုပ် (Flower Salad) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥600</span>
+    </li>
+    <li onclick="showModal('သရက်ချဉ်သုပ် (Sour Mango Salad)', '¥600', 'images/sour-mango-salad.jpg', 'Sour mango salad with chili and fish sauce - perfectly balanced.')">
+      <span class="item-name">သရက်ချဉ်သုပ် (Sour Mango Salad) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥600</span>
+    </li>
+    <li onclick="showModal('ဆေးဘဲဥသုပ် (Century Egg Salad)', '¥600', 'images/century-egg-salad.jpg', 'Century egg salad with herbs and tangy dressing.')">
+      <span class="item-name">ဆေးဘဲဥသုပ် (Century Egg Salad) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥600</span>
+    </li>
+  </ul>
+  
+  <h3>Meat Dishes</h3>
+  <ul>
+    <li onclick="showModal('ဝက်သားတုတ်ထိုး (Pork Skewers)', '¥900', 'images/pork-skewers.jpg', 'Grilled pork skewers marinated in Myanmar spices.')">
+      <span class="item-name">ဝက်သားတုတ်ထိုး (Pork Skewers) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥900</span>
+    </li>
+  </ul>
+  
+  <h3>Curries & Fish</h3>
+  <ul>
+    <li onclick="showModal('သင်္ဘောသီးထောင်း (Pumpkin Curry)', '¥900', 'images/pumpkin-curry.jpg', 'Creamy pumpkin curry with aromatic spices.')">
+      <span class="item-name">သင်္ဘောသီးထောင်း (Pumpkin Curry) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥900</span>
+    </li>
+    <li onclick="showModal('ငါးကင်ထိုင်းဆော့စ် (Grilled Fish)', '¥1,200', 'images/grilled-fish.jpg', 'Grilled fish with authentic Thai chili sauce - spicy and flavorful.')">
+      <span class="item-name">ငါးကင်ထိုင်းဆော့စ် (Grilled Fish with Thai Sauce) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥1,200</span>
+    </li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🍹 Drinks & Cocktails</h2>
+  <ul>
+    <li onclick="showModal('Draft Beer', '¥450', 'images/draft-beer.jpg', 'Ice-cold draft beer - perfect with spicy food!')">
+      <span class="item-name">🍺 Draft Beer <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥450</span>
+    </li>
+    <li onclick="showModal('Chang Beer', '¥450', 'images/chang-beer.jpg', 'Popular Thai beer - smooth and refreshing.')">
+      <span class="item-name">🍺 Chang Beer <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥450</span>
+    </li>
+    <li onclick="showModal('High Ball', '¥390', 'images/highball.jpg', 'Classic whisky highball with soda.')">
+      <span class="item-name">🥃 High Ball <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥390</span>
+    </li>
+    <li onclick="showModal('Lemon Sour', '¥390~', 'images/lemon-sour.jpg', 'Refreshing lemon sour - add fresh lemon slice for +¥60.')">
+      <span class="item-name">🍋 Lemon Sour (with lemon slice +¥60) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥390~</span>
+    </li>
+    <li onclick="showModal('Grapefruit Sour', '¥390', 'images/grapefruit-sour.jpg', 'Tangy grapefruit sour cocktail.')">
+      <span class="item-name">🍊 Grapefruit Sour <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥390</span>
+    </li>
+    <li onclick="showModal('Cassis Cocktail', '¥420', 'images/cassis-cocktail.jpg', 'Cassis cocktail - choose Orange, Grapefruit, or Oolong base.')">
+      <span class="item-name">🍇 Cassis (Orange / Grapefruit / Oolong) <span class="clickable-hint">📸</span></span>
+      <span class="item-price">¥420</span>
+    </li>
+  </ul>
+</div>
+
+<!-- Modal/Popup -->
+<div id="menuModal" class="modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImage" class="modal-image loading" src="" alt="Dish photo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2224%22%3EImage not available%3C/text%3E%3C/svg%3E'">
+    <div class="modal-info">
+      <div id="modalName" class="modal-name"></div>
+      <div id="modalPrice" class="modal-price"></div>
+      <div id="modalDescription" class="modal-description"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-bold">※価格はすべて税込です</p>
+  <p class="footer-text">All prices include tax | Takeout available</p>
+  <p class="footer-text" style="margin-top: 10px; font-size: 0.9em;">
+    📱 Share this menu: <span id="shareUrl" style="color: #C9A84C; font-weight: bold;"></span>
+  </p>
+</div>
+
+<script>
+// Display current URL for easy sharing
+document.getElementById('shareUrl').textContent = window.location.href;
+
+function showModal(name, price, imageUrl, description) {
+  const modal = document.getElementById('menuModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalName = document.getElementById('modalName');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalDescription = document.getElementById('modalDescription');
+  
+  // Add loading class
+  modalImage.classList.add('loading');
+  
+  // Set content
+  modalImage.src = imageUrl;
+  modalName.textContent = name;
+  modalPrice.textContent = price;
+  modalDescription.textContent = description;
+  
+  // Remove loading class when image loads
+  modalImage.onload = function() {
+    modalImage.classList.remove('loading');
+  };
+  
+  modal.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+  const modal = document.getElementById('menuModal');
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal when pressing ESC key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+
+// Analytics (optional - uncomment to add Google Analytics)
+/*
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'YOUR-GA-ID');
+*/
+</script>
+
+</body>
+</html>
